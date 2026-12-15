@@ -1,20 +1,20 @@
 {
-    "version": "20261211170442",
+    "version": "20261215171142",
     "description": "A simple Python Pydantic model for Honkai: Star Rail parsed data from the Mihomo API.",
     "homepage": "https://github.com/MetaCubeX/mihomo",
     "license": "GPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-af0c8cd.zip",
-            "hash": "77ef223ce8f735b8759594076ff6a7a1e127a2512a59f43888e4bda0ccbd3f9a"
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-amd64-alpha-92395ca.zip",
+            "hash": "50dc0f2b4e96fdc4b6dedae0535be0063abe5951461de6e9bc36329e284e63a6"
         },
         "32bit": {
-            "url": "https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-386-alpha-af0c8cd.zip",
-            "hash": "50f7396722fe48930740eab4d8cdd6e140ef82019d6f8c72b5ff6333ea9fabd3"
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-386-alpha-92395ca.zip",
+            "hash": "7d22a2bee020821e0ce4d14241708f972360981674c52a5280360e694e0beac8"
         },
         "arm64": {
-            "url": "https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-af0c8cd.zip",
-            "hash": "5eda7914495808e507ced96e536ed14260e932d7a5a4be396793aabbc2ef1e5d"
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/Prerelease-Alpha/mihomo-windows-arm64-alpha-92395ca.zip",
+            "hash": "2910509218bb187e39b6c5191f4f01ccf605fe298f5072b820958ee43e1656a4"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\\mihomo*.exe\" | Rename-Item -NewName 'mihomo.exe'",
