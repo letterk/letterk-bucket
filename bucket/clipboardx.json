@@ -1,0 +1,51 @@
+{
+    "version": "0.8.19",
+    "description": "Offline-first clipboard manager with an encrypted vault, built with Rust and GPUI.",
+    "homepage": "https://clipboardx.pages.dev",
+    "license": "MIT",
+    "notes": [
+        "ClipboardX runs in its native portable mode: the 'clipboardx.portable' marker is created next to the executable and all data is stored in the Scoop persist directory via '$persist_dir\\data'.",
+        "In-app automatic updates are disabled so that Scoop manages upgrades. Use 'scoop update clipboardx' to update.",
+        "Exit ClipboardX before running 'scoop update clipboardx' or 'scoop uninstall clipboardx'.",
+        "If launch at login is enabled, turn it off in ClipboardX before uninstalling."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/GXSZone/ClipboardX/releases/download/v0.8.19/clipboardx-windows-x86_64-portable.zip",
+            "hash": "13ea1cd1f67becd1cd3b71a586c98ae1f85fc0339888c6704ed1d3c1bdf39d9e"
+        }
+    },
+    "post_install": [
+        "New-Item \"$dir\\clipboardx.portable\" -ItemType File -Force | Out-Null",
+        "New-Item \"$persist_dir\\data\" -ItemType Directory -Force | Out-Null",
+        "# Disable ClipboardX's in-app background updater; Scoop manages this installation.",
+        "$config = \"$persist_dir\\data\\config.toml\"",
+        "$content = if (Test-Path $config) { [System.IO.File]::ReadAllText($config) } else { '' }",
+        "if ($content -match '(?m)^[ \\t]*background_auto_update[ \\t]*=') {",
+        "    $content = [regex]::Replace($content, '(?m)^[ \\t]*background_auto_update[ \\t]*=[^\\r\\n]*', 'background_auto_update = false')",
+        "} else {",
+        "    $content = \"background_auto_update = false`n\" + $content",
+        "}",
+        "[System.IO.File]::WriteAllText($config, $content, (New-Object System.Text.UTF8Encoding($false)))"
+    ],
+    "persist": "data",
+    "shortcuts": [
+        [
+            "ClipboardX.exe",
+            "ClipboardX"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/GXSZone/ClipboardX"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/GXSZone/ClipboardX/releases/download/v$version/clipboardx-windows-x86_64-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
