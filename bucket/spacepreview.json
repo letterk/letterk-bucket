@@ -1,0 +1,73 @@
+{
+    "version": "0.10.28",
+    "description": "Local-first file previewer: select a file, press Space, and see what is inside.",
+    "homepage": "https://spacepreview.likh.cn/",
+    "license": "MIT",
+    "notes": [
+        "SpacePreview data (settings, cache and the WebView2 profile) is persisted in the Scoop persist directory through junctions at %APPDATA%\\com.spacepreview.desktop and %LOCALAPPDATA%\\com.spacepreview.desktop.",
+        "Microsoft Edge WebView2 Runtime is required.",
+        "SpacePreview stays in the system tray; exit it from the tray before installing, updating or uninstalling. If launch at startup is enabled, turn it off in SpacePreview before uninstalling.",
+        "This is the official portable build (.spacepreview-portable marker): in-app installation of updates is disabled, so update with 'scoop update spacepreview'."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/likehao19/SpacePreview/releases/download/v0.10.28/SpacePreview-0.10.28-windows-x64-portable.zip",
+            "hash": "5bec2eb4da8aed3bdf9db0a9c809a25b3bc080c16546d35a958286829fc90ee7"
+        }
+    },
+    "extract_dir": "SpacePreview",
+    "installer": {
+        "script": [
+            "ensure \"$persist_dir\" | Out-Null",
+            "$links = @(",
+            "    @{ Path = \"$env:APPDATA\\com.spacepreview.desktop\"; Target = \"$persist_dir\\roaming\" },",
+            "    @{ Path = \"$env:LOCALAPPDATA\\com.spacepreview.desktop\"; Target = \"$persist_dir\\local\" }",
+            ")",
+            "foreach ($link in $links) {",
+            "    ensure $link.Target | Out-Null",
+            "    if (Test-Path $link.Path) {",
+            "        $item = Get-Item $link.Path -Force",
+            "        if ($item.LinkType -eq 'Junction') {",
+            "            # Already persisted: drop the link so it can be repointed.",
+            "            $item.Delete()",
+            "        } else {",
+            "            # Move an existing data directory into the persist directory.",
+            "            robocopy $link.Path $link.Target /E /MOVE /NFL /NDL /NJH /NJS /NP | Out-Null",
+            "            if ($LASTEXITCODE -ge 8) { throw \"robocopy failed with exit code $LASTEXITCODE while moving $($link.Path).\" }",
+            "        }",
+            "    }",
+            "    New-Item (Split-Path $link.Path) -ItemType Directory -Force | Out-Null",
+            "    New-Item $link.Path -ItemType Junction -Target $link.Target | Out-Null",
+            "}"
+        ]
+    },
+    "post_install": "if (-not (Test-Path \"$dir\\.spacepreview-portable\")) { New-Item \"$dir\\.spacepreview-portable\" -ItemType File -Force | Out-Null }",
+    "uninstaller": {
+        "script": [
+            "$links = @(\"$env:APPDATA\\com.spacepreview.desktop\", \"$env:LOCALAPPDATA\\com.spacepreview.desktop\")",
+            "foreach ($path in $links) {",
+            "    $link = Get-Item $path -Force -ErrorAction SilentlyContinue",
+            "    if ($link -and $link.LinkType -eq 'Junction') { $link.Delete() }",
+            "}"
+        ]
+    },
+    "shortcuts": [
+        [
+            "SpacePreview.exe",
+            "SpacePreview"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/likehao19/SpacePreview"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/likehao19/SpacePreview/releases/download/v$version/SpacePreview-$version-windows-x64-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/$basename.sha256"
+        }
+    }
+}
