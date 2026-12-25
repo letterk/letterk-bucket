@@ -16,15 +16,6 @@
             "LinguaGacha"
         ]
     ],
-    "pre_install": [
-        "if ((Test-Path \"$persist_dir\\config.json\") -and !(Test-Path \"$persist_dir\\userdata\\config.json\")) {",
-        "    New-Item \"$persist_dir\\userdata\" -ItemType Directory -Force | Out-Null",
-        "    Copy-Item \"$persist_dir\\config.json\" \"$persist_dir\\userdata\\config.json\"",
-        "}",
-        "if (Test-Path \"$persist_dir\\resource\\preset\") {",
-        "    Copy-Item \"$persist_dir\\resource\\preset\" \"$dir\\resource\\preset\" -Recurse -Force",
-        "}"
-    ],
     "persist": "userdata",
     "checkver": {
         "github": "https://github.com/neavo/LinguaGacha",

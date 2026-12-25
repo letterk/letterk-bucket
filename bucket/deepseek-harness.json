@@ -5,6 +5,7 @@
     "license": "MIT",
     "notes": [
         "Built-in auto-update is disabled; updates are handled by Scoop.",
+        "Close DeepSeek Harness before updating or uninstalling.",
         "App data is persisted in the Scoop persist directory via junctions from '%APPDATA%\\@deepseek-ai\\dsh-desktop' and from '%USERPROFILE%\\.dsh' (the harness home holding credentials, sessions, profiles and runtimes)."
     ],
     "architecture": {
@@ -14,7 +15,6 @@
         }
     },
     "pre_install": [
-        "Get-Process 'DeepSeek Harness' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
         "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
         "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse"
     ],
@@ -52,13 +52,15 @@
         "}",
         "Set-Content $yaml -Value $content -Encoding ascii"
     ],
-    "pre_uninstall": "Get-Process 'DeepSeek Harness' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue",
     "uninstaller": {
         "script": [
-            "$links = @(\"$env:APPDATA\\@deepseek-ai\\dsh-desktop\", \"$env:USERPROFILE\\.dsh\")",
-            "foreach ($path in $links) {",
-            "    $link = Get-Item $path -Force -ErrorAction SilentlyContinue",
-            "    if ($link -and $link.LinkType -eq 'Junction') { $link.Delete() }",
+            "$links = @(",
+            "    @{ Path = \"$env:APPDATA\\@deepseek-ai\\dsh-desktop\"; Target = \"$persist_dir\" },",
+            "    @{ Path = \"$env:USERPROFILE\\.dsh\"; Target = \"$persist_dir\\home\" }",
+            ")",
+            "foreach ($link in $links) {",
+            "    $item = Get-Item $link.Path -Force -ErrorAction SilentlyContinue",
+            "    if ($item -and $item.LinkType -eq 'Junction' -and ($item.Target -contains $link.Target -or $item.Target -eq $link.Target)) { $item.Delete() }",
             "}"
         ]
     },

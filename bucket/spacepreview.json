@@ -41,13 +41,15 @@
             "}"
         ]
     },
-    "post_install": "if (-not (Test-Path \"$dir\\.spacepreview-portable\")) { New-Item \"$dir\\.spacepreview-portable\" -ItemType File -Force | Out-Null }",
     "uninstaller": {
         "script": [
-            "$links = @(\"$env:APPDATA\\com.spacepreview.desktop\", \"$env:LOCALAPPDATA\\com.spacepreview.desktop\")",
-            "foreach ($path in $links) {",
-            "    $link = Get-Item $path -Force -ErrorAction SilentlyContinue",
-            "    if ($link -and $link.LinkType -eq 'Junction') { $link.Delete() }",
+            "$links = @(",
+            "    @{ Path = \"$env:APPDATA\\com.spacepreview.desktop\"; Target = \"$persist_dir\\roaming\" },",
+            "    @{ Path = \"$env:LOCALAPPDATA\\com.spacepreview.desktop\"; Target = \"$persist_dir\\local\" }",
+            ")",
+            "foreach ($link in $links) {",
+            "    $item = Get-Item $link.Path -Force -ErrorAction SilentlyContinue",
+            "    if ($item -and $item.LinkType -eq 'Junction' -and ($item.Target -contains $link.Target -or $item.Target -eq $link.Target)) { $item.Delete() }",
             "}"
         ]
     },

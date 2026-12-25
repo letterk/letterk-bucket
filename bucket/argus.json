@@ -45,10 +45,13 @@
     },
     "uninstaller": {
         "script": [
-            "$links = @(\"$env:APPDATA\\dev.argus.taskmanager\", \"$env:LOCALAPPDATA\\dev.argus.taskmanager\")",
-            "foreach ($path in $links) {",
-            "    $link = Get-Item $path -Force -ErrorAction SilentlyContinue",
-            "    if ($link -and $link.LinkType -eq 'Junction') { $link.Delete() }",
+            "$links = @(",
+            "    @{ Path = \"$env:APPDATA\\dev.argus.taskmanager\"; Target = \"$persist_dir\\roaming\" },",
+            "    @{ Path = \"$env:LOCALAPPDATA\\dev.argus.taskmanager\"; Target = \"$persist_dir\\local\" }",
+            ")",
+            "foreach ($link in $links) {",
+            "    $item = Get-Item $link.Path -Force -ErrorAction SilentlyContinue",
+            "    if ($item -and $item.LinkType -eq 'Junction' -and ($item.Target -contains $link.Target -or $item.Target -eq $link.Target)) { $item.Delete() }",
             "}"
         ]
     },
