@@ -1,0 +1,95 @@
+{
+    "version": "2.64.3",
+    "description": "Open-source Grok Bot alternative: bring your own AI coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot and 40+ more) and message it from your phone, desktop or terminal.",
+    "homepage": "https://www.codync.dev",
+    "license": "Apache-2.0",
+    "notes": [
+        "Unpacked from the official NSIS installer. This manifest only unpacks the app and links user data into Scoop's persist directory; it does not write to the registry.",
+        "User data is linked with junctions: '%APPDATA%\\Codync' and '%USERPROFILE%\\.codync'. These two links are the only entries created outside the Scoop directory; Scoop also creates the usual Start Menu shortcut.",
+        "The app itself registers its host at sign-in (HKCU Run value 'CodyncHost') and its URL schemes when it first runs.",
+        "Uninstall calls 'codync-host uninstall' and removes the junctions; user data stays in the persist directory.",
+        "Close Codync before 'scoop update codync' so the old version directory can be removed cleanly."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/leepokai/Codync/releases/download/v2.64.3/codync-windows-x64.exe#/dl.7z",
+            "hash": "a5a6fa59f44ac10a2e208d4c0432d2dd2b7f3e70d6b7f20e9e90d57e931cdf2a"
+        },
+        "arm64": {
+            "url": "https://github.com/leepokai/Codync/releases/download/v2.64.3/codync-windows-arm64.exe#/dl.7z",
+            "hash": "f2c76ab9871e7a0d664df1d641302559c291d7814175c5155151a2d1559f9571"
+        }
+    },
+    "pre_install": [
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\`$R0\" -Force -Recurse -ErrorAction SilentlyContinue"
+    ],
+    "installer": {
+        "script": [
+            "$links = @(",
+            "    @{ Path = \"$env:APPDATA\\Codync\"; Target = \"$persist_dir\\roaming\" },",
+            "    @{ Path = \"$env:USERPROFILE\\.codync\"; Target = \"$persist_dir\\home\" }",
+            ")",
+            "foreach ($link in $links) {",
+            "    ensure $link.Target | Out-Null",
+            "    if (Test-Path $link.Path) {",
+            "        $item = Get-Item $link.Path -Force",
+            "        if ($item.LinkType -eq 'Junction') {",
+            "            $item.Delete()",
+            "        } else {",
+            "            robocopy $link.Path $link.Target /E /MOVE /NFL /NDL /NJH /NJS /NP | Out-Null",
+            "            if ($LASTEXITCODE -ge 8) { throw \"robocopy failed with exit code $LASTEXITCODE while moving $($link.Path).\" }",
+            "        }",
+            "    }",
+            "    New-Item $link.Path -ItemType Junction -Target $link.Target | Out-Null",
+            "}"
+        ]
+    },
+    "uninstaller": {
+        "script": [
+            "$hostExe = \"$dir\\resources\\codync-host.exe\"",
+            "if (Test-Path $hostExe) { & $hostExe uninstall | Out-Null }",
+            "$links = @(",
+            "    @{ Path = \"$env:APPDATA\\Codync\"; Target = \"$persist_dir\\roaming\" },",
+            "    @{ Path = \"$env:USERPROFILE\\.codync\"; Target = \"$persist_dir\\home\" }",
+            ")",
+            "foreach ($link in $links) {",
+            "    $item = Get-Item $link.Path -Force -ErrorAction SilentlyContinue",
+            "    if ($item -and $item.LinkType -eq 'Junction' -and ($item.Target -contains $link.Target -or $item.Target -eq $link.Target)) { $item.Delete() }",
+            "}"
+        ]
+    },
+    "bin": [
+        [
+            "resources\\codync-host.exe",
+            "codync-host"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "Codync.exe",
+            "Codync"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/leepokai/Codync"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/leepokai/Codync/releases/download/v$version/codync-windows-x64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://github.com/leepokai/Codync/releases/download/v$version/codync-windows-x64.exe.sha256",
+                    "regex": "^([a-fA-F0-9]{64})\\s"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/leepokai/Codync/releases/download/v$version/codync-windows-arm64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://github.com/leepokai/Codync/releases/download/v$version/codync-windows-arm64.exe.sha256",
+                    "regex": "^([a-fA-F0-9]{64})\\s"
+                }
+            }
+        }
+    }
+}
