@@ -1,5 +1,5 @@
 {
-    "version": "2.64.3",
+    "version": "2.66.1",
     "description": "Open-source Grok Bot alternative: bring your own AI coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot and 40+ more) and message it from your phone, desktop or terminal.",
     "homepage": "https://www.codync.dev",
     "license": "Apache-2.0",
@@ -12,12 +12,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/leepokai/Codync/releases/download/v2.64.3/codync-windows-x64.exe#/dl.7z",
-            "hash": "a5a6fa59f44ac10a2e208d4c0432d2dd2b7f3e70d6b7f20e9e90d57e931cdf2a"
+            "url": "https://github.com/leepokai/Codync/releases/download/v2.66.1/codync-windows-x64.exe#/dl.7z",
+            "hash": "356289f233472c08ab3338dc89d81f6a71b6a921ecaaec37768cdee3436d5c19"
         },
         "arm64": {
-            "url": "https://github.com/leepokai/Codync/releases/download/v2.64.3/codync-windows-arm64.exe#/dl.7z",
-            "hash": "f2c76ab9871e7a0d664df1d641302559c291d7814175c5155151a2d1559f9571"
+            "url": "https://github.com/leepokai/Codync/releases/download/v2.66.1/codync-windows-arm64.exe#/dl.7z",
+            "hash": "026573df28d68416b4c276161bdd993b8238e7846ab7d23a6058540a386da521"
         }
     },
     "pre_install": [
