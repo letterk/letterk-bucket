@@ -1,0 +1,68 @@
+{
+    "version": "1.16.1",
+    "description": "Open-source, self-hosted agentic development environment that works like a chat app.",
+    "homepage": "https://github.com/cloveric/tarobird",
+    "license": "AGPL-3.0-only",
+    "notes": [
+        "Extracts the NSIS installer and removes the installer-only files ($PLUGINSDIR, uninstall.exe, tarobot-installer-helper.exe).",
+        "Disables in-app updates by removing resources\\native\\tarobot-desktop-updater.exe; use 'scoop update tarobird' to update.",
+        "TaroBird keeps its data in %APPDATA%\\com.tarobot.client (Host state) and %LOCALAPPDATA%\\com.tarobot.client (Electron profile). The Host refuses redirected state directories, so these folders are left in AppData; Scoop uninstall and --purge do not remove them.",
+        "The tarocub:// protocol is registered by the app on first launch. Uninstall removes it only when its command points to this installation; the app registers it again on the next launch.",
+        "Launch at login is controlled in the app and writes the HKCU Run value 'TaroBot'. Uninstall removes it only when it points to this installation. Re-enable it in the app after a Scoop update.",
+        "Close TaroBird before running 'scoop update tarobird' or 'scoop uninstall tarobird'.",
+        "Desktop notifications need a shortcut created by TaroBird itself; use 'Create shortcut and turn on' in the app if they do not work."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v1.16.1/TaroBird_1.16.1_x64-setup.exe#/dl.7z",
+            "hash": "4634dd8a1c06bc0f1b7410c03e67324d2f3d8acf026c9220acda42ea92b037fa"
+        }
+    },
+    "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\", \"$dir\\tarobot-installer-helper.exe\", \"$dir\\resources\\native\\tarobot-desktop-updater.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
+    "shortcuts": [
+        [
+            "tarocub-client.exe",
+            "TaroBird"
+        ]
+    ],
+    "uninstaller": {
+        "script": [
+            "$installDirs = @($dir, (Join-Path (Split-Path -Parent $dir) 'current'))",
+            "$runKey = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run'",
+            "if (Test-Path $runKey) {",
+            "    $runValue = (Get-Item -LiteralPath $runKey).GetValue('TaroBot')",
+            "    if ($runValue) {",
+            "        $exe = if ($runValue -match '^\\s*\"([^\"]+)\"') { $Matches[1].Trim() } else { ($runValue.Trim() -split '\\s+', 2)[0] }",
+            "        if ($installDirs -contains (Split-Path -Parent $exe)) {",
+            "            Remove-ItemProperty -LiteralPath $runKey -Name 'TaroBot' -Force -ErrorAction SilentlyContinue",
+            "            Remove-ItemProperty -LiteralPath 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run' -Name 'TaroBot' -Force -ErrorAction SilentlyContinue",
+            "        }",
+            "    }",
+            "}",
+            "$protocolKey = 'HKCU:\\Software\\Classes\\tarocub'",
+            "if (Test-Path \"$protocolKey\\shell\\open\\command\") {",
+            "    $command = (Get-Item -LiteralPath \"$protocolKey\\shell\\open\\command\").GetValue('')",
+            "    if ($command) {",
+            "        $exe = if ($command -match '^\\s*\"([^\"]+)\"') { $Matches[1].Trim() } else { ($command.Trim() -split '\\s+', 2)[0] }",
+            "        if ($installDirs -contains (Split-Path -Parent $exe)) { Remove-Item -LiteralPath $protocolKey -Recurse -Force }",
+            "    }",
+            "}"
+        ]
+    },
+    "checkver": {
+        "github": "https://api.github.com/repos/cloveric/tarobird/releases",
+        "jsonpath": "$[?(@.prerelease == false)].assets[?(@.name =~ /^TaroBird_[\\d.]+_x64-setup\\.exe$/)].browser_download_url",
+        "regex": "windows-tarobot-v([\\d.]+)/TaroBird_"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v$version/TaroBird_$version_x64-setup.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v$version/SHA256SUMS",
+            "regex": "$sha256\\s+TaroBird_$version_x64-setup\\.exe"
+        }
+    }
+}
