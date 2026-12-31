@@ -1,5 +1,5 @@
 {
-    "version": "1.16.2",
+    "version": "1.16.4",
     "description": "Open-source, self-hosted agentic development environment that works like a chat app.",
     "homepage": "https://github.com/cloveric/tarobird",
     "license": "AGPL-3.0-only",
@@ -14,8 +14,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v1.16.2/TaroBird_1.16.2_x64-setup.exe#/dl.7z",
-            "hash": "efc4e4d59c34415ddd024d7f8af7b0fe8fa78bb2cc2b8742910672eca7424a92"
+            "url": "https://github.com/cloveric/tarobird/releases/download/windows-tarobot-v1.16.4/TaroBird_1.16.4_x64-setup.exe#/dl.7z",
+            "hash": "e3fef5671a758e585bc75b73dbefdd75039042a08a1998eecc3a3d2c76716009"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\", \"$dir\\tarobot-installer-helper.exe\", \"$dir\\resources\\native\\tarobot-desktop-updater.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
