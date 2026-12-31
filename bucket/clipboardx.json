@@ -1,5 +1,5 @@
 {
-    "version": "0.8.25",
+    "version": "0.8.26",
     "description": "Offline-first clipboard manager with an encrypted vault, built with Rust and GPUI.",
     "homepage": "https://clipboardx.pages.dev",
     "license": "MIT",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/GXSZone/ClipboardX/releases/download/v0.8.25/clipboardx-windows-x86_64-portable.zip",
-            "hash": "4402852d5dff48aaf0d9a20e719f981b4223796edc08e20b59aed3c1f72fa889"
+            "url": "https://github.com/GXSZone/ClipboardX/releases/download/v0.8.26/clipboardx-windows-x86_64-portable.zip",
+            "hash": "e6fdd964118c3f309f88adc614b0c32e784bb996d5834045278ed0546e82e01d"
         }
     },
     "post_install": [
