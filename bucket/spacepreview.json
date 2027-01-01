@@ -1,5 +1,5 @@
 {
-    "version": "0.10.28",
+    "version": "0.10.29",
     "description": "Local-first file previewer: select a file, press Space, and see what is inside.",
     "homepage": "https://spacepreview.likh.cn/",
     "license": "MIT",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/likehao19/SpacePreview/releases/download/v0.10.28/SpacePreview-0.10.28-windows-x64-portable.zip",
-            "hash": "5bec2eb4da8aed3bdf9db0a9c809a25b3bc080c16546d35a958286829fc90ee7"
+            "url": "https://github.com/likehao19/SpacePreview/releases/download/v0.10.29/SpacePreview-0.10.29-windows-x64-portable.zip",
+            "hash": "5e4d92b12eb2ab11ac27d308c58a9920592803a73dedcfc22947709e092c1a7c"
         }
     },
     "extract_dir": "SpacePreview",
