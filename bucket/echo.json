@@ -1,5 +1,5 @@
 {
-    "version": "0.3.0",
+    "version": "0.4.0",
     "description": "Modern Windows activity tracker for screen time, keyboard statistics, reports, and reminders.",
     "homepage": "https://mystic-stars.github.io/echo",
     "license": "GPL-3.0-only",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Mystic-Stars/echo/releases/download/v0.3.0/Echo-Setup-0.3.0.exe",
-            "hash": "f6f1db393a4151f769d1cdd3d96b6eb0410aed97c29bc80799e5766cf6dc24ad"
+            "url": "https://github.com/Mystic-Stars/echo/releases/download/v0.4.0/Echo-Setup-0.4.0.exe",
+            "hash": "8126d9a26b88433bcd4da4292fb8095580f2ad9d1e655814f41196a62f8ac2c7"
         }
     },
     "pre_install": [
